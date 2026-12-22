@@ -6,7 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.uku3lig.healthindicator.HealthIndicator;
 import net.uku3lig.healthindicator.UkulibHook;
 import net.uku3lig.healthindicator.config.HealthIndicatorConfig;
@@ -19,9 +19,9 @@ public class HealthIndicatorNeoForge {
         modBus.addListener(this::onRegisterGuiLayers);
     }
 
-    private void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+    private void onRegisterGuiLayers(RegisterHudLayersEvent event) {
         event.registerAboveAll(Identifier.fromNamespaceAndPath("healthindicator", "gui_health_warning"),
-                (graphics, _) -> {
+                (graphics) -> {
                     HealthIndicatorConfig config = HealthIndicator.getManager().getConfig();
                     float lastHealth = Minecraft.getInstance().player.getHealth();
 
